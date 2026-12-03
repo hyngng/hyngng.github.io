@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { ALL_PERSONAS, PERSONA_PREFIX, getPersona } from '../../../settings/personas.settings';
 import { getSiteMeta } from '../../../utils/pageContext';
+import { withBase } from '../../../utils/base';
 import { getPublishedPosts, getPersonaPath, localePath } from '../../../utils/posts';
 import { getLocale, availableLocales, defaultLocale } from '../../../locales';
 import PersonaPageContent from '../../../components/PersonaPageContent.astro';
@@ -22,7 +23,7 @@ const origin = Astro.url.origin;
 
 const sortedPosts = await getPublishedPosts({ lang, personaId: persona.name });
 const breadcrumbItems = [
-  { name: getSiteMeta(lang).title, url: new URL('/', origin).toString() },
+  { name: getSiteMeta(lang).title, url: new URL(withBase('/'), origin).toString() },
   { name: persona.name, url: new URL(getPersonaPath(persona.name, lang), origin).toString() },
 ];
 ---

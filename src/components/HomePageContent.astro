@@ -4,6 +4,7 @@ import type { Locale } from '../locales';
 import { ALL_PERSONAS, getPersona } from '../settings/personas.settings';
 import { getSiteMeta } from '../utils/pageContext';
 import { localePath } from '../utils/posts';
+import { withBase } from '../utils/base';
 import Hero from './Hero.astro';
 import PersonaModal from './PersonaModal.astro';
 import PostListSection from './PostListSection.astro';
@@ -28,7 +29,7 @@ const personas = ALL_PERSONAS.map((persona) => {
   };
 });
 
-const chunkBaseUrl = `${localePath(currentLocale)}/posts/chunk`;
+const chunkBaseUrl = withBase(`${localePath(currentLocale)}/posts/chunk`);
 ---
 
 <Hero

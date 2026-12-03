@@ -54,11 +54,11 @@ Content`;
     expect(getFrontmatterPersona(raw)).toBe('essay');
   });
 
-  it('falls back to dev when persona is omitted', () => {
+  it('returns undefined when persona is omitted', () => {
     const raw = `---
 title: Test
 ---
 Content`;
-    expect(getFrontmatterPersona(raw)).toBe('dev');
+    expect(getFrontmatterPersona(raw)).toBeUndefined();
   });
 });

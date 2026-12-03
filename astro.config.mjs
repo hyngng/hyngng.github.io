@@ -47,9 +47,15 @@ function conditionalMath() {
   };
 }
 
+const site = process.env.ASTRO_SITE || SITE.url;
+const rawBase = process.env.ASTRO_BASE || '';
+const base = rawBase && rawBase !== '/' ? rawBase.replace(/\/$/, '') : undefined;
+const basePrefix = base ?? '';
+
 // https://astro.build/config
 export default defineConfig({
-  site: SITE.url,
+  site,
+  ...(base ? { base } : {}),
 
   server: {
     host: true,
@@ -75,7 +81,7 @@ export default defineConfig({
       globalInstance: true,
       // Legacy /posts/<slug>/ documents are pure redirect stubs without a
       // <main> container; let the browser load them fully.
-      ignore: ['/posts/'],
+      ignore: [`${basePrefix}/posts/`],
       // Refresh the locale-dependent frame chrome (labels, hrefs, dataset)
       // from the next page without re-binding its listeners. @swup/astro's
       // option serialiser collapses any two-element string array into its
@@ -99,19 +105,19 @@ export default defineConfig({
           name: SITE.title,
           short_name: SITE.title,
           description: SITE.description,
-          start_url: '/',
+          start_url: `${basePrefix}/`,
           display: 'standalone',
           lang: defaultLocaleBcp47,
           background_color: '#FFFFFE',
           theme_color: '#0a0a0a',
           icons: [
             {
-              src: '/assets/img/favicons/android-chrome-192x192.png',
+              src: `${basePrefix}/assets/img/favicons/android-chrome-192x192.png`,
               sizes: '192x192',
               type: 'image/png'
             },
             {
-              src: '/assets/img/favicons/android-chrome-512x512.png',
+              src: `${basePrefix}/assets/img/favicons/android-chrome-512x512.png`,
               sizes: '512x512',
               type: 'image/png'
             }
@@ -200,10 +206,10 @@ export default defineConfig({
         markdownRemarkPlugins.directive,
         remarkDirectives,
         remarkYoutube,
-        remarkVideo,
-        remarkAudio,
+        [remarkVideo, { basePrefix }],
+        [remarkAudio, { basePrefix }],
         remarkMediaCaption,
-        remarkCdnImages,
+        [remarkCdnImages, { basePrefix }],
         markdownRemarkPlugins.math,
         conditionalMath,
         /** @type {any} */ (remarkDeflist)

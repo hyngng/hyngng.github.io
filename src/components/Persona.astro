@@ -23,8 +23,8 @@ const personaHref = id ? getPersonaPath(id, currentLocale) : undefined;
   {clickable && personaHref && <a href={personaHref} class="persona-link" aria-label={`${PERSONA_PREFIX}${name}`}></a>}
   <Avatars src={avatar} class="persona-avatar" />
   <div class="persona-text">
-    <span class:list={[truncate && 'persona-name-truncate']}>{PERSONA_PREFIX}{name}{nameSuffix && <span class="persona-name-suffix">{nameSuffix}</span>}</span>
-    {info && <p>{info}</p>}
+    <span class:list={[truncate && 'persona-truncate']}>{PERSONA_PREFIX}{name}{nameSuffix && <span class="persona-name-suffix">{nameSuffix}</span>}</span>
+    {info && <p class:list={[truncate && 'persona-truncate']}>{info}</p>}
   </div>
 </article>
 
@@ -73,7 +73,7 @@ const personaHref = id ? getPersonaPath(id, currentLocale) : undefined;
     text-decoration: none;
   }
 
-  .persona-name-truncate {
+  .persona-truncate {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

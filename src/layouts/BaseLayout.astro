@@ -6,6 +6,7 @@ import { SITE, getLocaleEntry } from "../settings/site.settings";
 import { normalizeTwitterHandle } from "../settings/personas.settings";
 import { buildBreadcrumbJsonLd, serializeJsonLd, type BreadcrumbItem } from "../utils/jsonLd";
 import { usePageContext } from "../utils/pageContext";
+import { withBase } from "../utils/base";
 
 import "../styles/global.css";
 interface Props {
@@ -23,7 +24,7 @@ const { lang, siteMeta } = usePageContext(Astro, { lang: propLang });
 const pageTitle = title || siteMeta.title;
 const siteMetaDescription = description || siteMeta.description;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.url.origin).toString();
-const defaultOgImageUrl = new URL(SITE.ogImage, Astro.url.origin).toString();
+const defaultOgImageUrl = new URL(withBase(SITE.ogImage), Astro.url.origin).toString();
 const breadcrumbJsonLdString = breadcrumbItems.length > 0
   ? serializeJsonLd(buildBreadcrumbJsonLd(breadcrumbItems))
   : undefined;
@@ -83,6 +84,17 @@ const twitterSite = SITE.social.twitter
       initShimmer();
       // Shimmer placeholders in swup-swapped content need re-init per view.
       document.addEventListener('astro:page-load', initShimmer);
+    </script>
+    <script>
+      // Dialogs are rendered inside the swup-swapped <main>. Close them while
+      // their owning page is still present so modal lifecycle cleanup runs
+      // before the content is replaced. Scroll locking is derived from the
+      // open dialog in CSS, so it cannot outlive the dialog itself.
+      document.addEventListener('swup:visit:start', () => {
+        document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((dialog) => {
+          dialog.close();
+        });
+      });
     </script>
   </body>
 </html>

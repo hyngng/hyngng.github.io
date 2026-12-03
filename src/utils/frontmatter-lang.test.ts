@@ -12,9 +12,9 @@ describe('frontmatter extraction', () => {
     expect(getFrontmatterLang('---\ntitle: Post\n---\nbody')).toBeUndefined();
   });
 
-  it('reads the first persona and falls back to dev', () => {
+  it('reads the first persona and returns undefined when absent', () => {
     expect(getFrontmatterPersona('---\npersonas:\n  - hyngng\n  - guest\n---')).toBe('hyngng');
     expect(getFrontmatterPersona('---\npersonas: guest\n---')).toBe('guest');
-    expect(getFrontmatterPersona('---\ntitle: Post\n---')).toBe('dev');
+    expect(getFrontmatterPersona('---\ntitle: Post\n---')).toBeUndefined();
   });
 });

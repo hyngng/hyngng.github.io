@@ -24,15 +24,16 @@ export function getPostSlug(id: string): string {
 // for locale code -> URL prefix). Re-exported here so existing imports from
 // posts.ts keep working.
 import { localePath } from './locale-segments';
+import { withBase } from './base';
 export { localePath };
 
 export function getPostPath(id: string, personaId: string | string[], currentLocale?: string): string {
   const primary = Array.isArray(personaId) ? personaId[0] : personaId;
-  return `${localePath(currentLocale)}/${primary}/${getPostSlug(id)}/`;
+  return withBase(`${localePath(currentLocale)}/${primary}/${getPostSlug(id)}/`);
 }
 
 export function getPersonaPath(personaId: string, currentLocale?: string): string {
-  return `${localePath(currentLocale)}/${personaId}/`;
+  return withBase(`${localePath(currentLocale)}/${personaId}/`);
 }
 
 export function getPostNumber(posts: CollectionEntry<'posts'>[], postId: string): number {

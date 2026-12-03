@@ -69,7 +69,7 @@ html.is-animating .transition-swup-fade {
   --persona-info-size: 12px;
   --space-hero-title-description: 6px;
   --space-section-title-content: 24px;
-  --space-persona-avatar-text: 6px;
+  --space-persona-avatar-text: 8px;
   --space-persona-name-info: 4px;
   --space-post-title-meta: 24px;
   --space-post-meta-list: 32px;
@@ -248,7 +248,7 @@ body {
   top: calc(var(--header-height) + var(--space-search-sidebar-top));
 }
 
-html.modal-open {
+html:has(dialog[open]) {
   overflow: hidden;
 }
 

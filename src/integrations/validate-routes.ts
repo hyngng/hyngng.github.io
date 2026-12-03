@@ -27,7 +27,7 @@ function getPostRouteEntries(): PostRouteMeta[] {
     let persona: string;
     try {
       lang = normalizeLang(getFrontmatterLang(raw) ?? '');
-      persona = getFrontmatterPersona(raw);
+      persona = getFrontmatterPersona(raw) ?? 'dev';
     } catch (err) {
       throw new Error(
         `[Frontmatter Parse Error] Post "${relativePath}" has invalid frontmatter YAML.`,

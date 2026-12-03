@@ -1,4 +1,5 @@
 import { visit } from 'unist-util-visit';
+import { withBase } from '../utils/base';
 import { resolveCdnPath } from '../utils/cdn';
 
 function getMimeType(src, mimeMap, fallback) {
@@ -7,7 +8,8 @@ function getMimeType(src, mimeMap, fallback) {
 }
 
 function createMediaDirective(name, className, mimeMap, fallback) {
-  return () => (tree) => {
+  return (options = {}) => (tree) => {
+    const basePrefix = options.basePrefix ?? '';
     visit(tree, 'leafDirective', (node) => {
       if (node.name !== name) return;
 
@@ -17,7 +19,7 @@ function createMediaDirective(name, className, mimeMap, fallback) {
         return;
       }
 
-      const url = resolveCdnPath(src);
+      const url = withBase(resolveCdnPath(src), basePrefix);
       const mimeType = type || getMimeType(src, mimeMap, fallback);
 
       const data = node.data || (node.data = {});

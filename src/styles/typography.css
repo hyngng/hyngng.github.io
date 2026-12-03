@@ -249,7 +249,7 @@ article tbody tr:last-child {
 }
 
 
-article p:has(img) {
+article p:has(img):not(.has-float) {
   margin: 0;
 }
 
@@ -271,6 +271,17 @@ article p:has(img)>span,
 article figure.media-figure>span {
   display: block;
   margin-inline: auto;
+}
+
+/* Float 이미지 여백 (margin-inline: auto 덮어쓰기) */
+html[data-js] article p.has-float>.img-wrapper.left,
+article p.has-float>.img-wrapper.left {
+  margin: 0.25rem 1.5rem 0 0;
+}
+
+html[data-js] article p.has-float>.img-wrapper.right,
+article p.has-float>.img-wrapper.right {
+  margin: 0.25rem 0 0 1.5rem;
 }
 
 /* 캡션 */

@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../locales';
 import { ALL_PERSONAS, PERSONA_PREFIX, getPersona, type Persona } from '../settings/personas.settings';
 import { localePath } from '../utils/posts';
+import { withBase } from '../utils/base';
 import Hero from './Hero.astro';
 import PersonaModal from './PersonaModal.astro';
 import PostListSection from './PostListSection.astro';
@@ -17,7 +18,7 @@ interface Props {
 
 const { persona, locale, currentLocale, posts } = Astro.props;
 
-const chunkBaseUrl = `${localePath(currentLocale)}/${persona.name}/chunk`;
+const chunkBaseUrl = withBase(`${localePath(currentLocale)}/${persona.name}/chunk`);
 
 const otherPersonas = ALL_PERSONAS.filter((a) => a.name !== persona.name).map((a) => {
   const personaData = getPersona(a.name, currentLocale);

@@ -13,6 +13,7 @@ import MorePosts from '../components/MorePosts.astro';
 import Adsense from '../components/seo/analytics/Adsense.astro';
 import { countCharacters, extractExcerpt, META_DESCRIPTION_MAX_LENGTH, getPostNumber, getPostSlug, getPostLang, getPostPath, getPersonaPath } from '../utils/posts';
 import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd, serializeJsonLd } from '../utils/jsonLd';
+import { withBase } from '../utils/base';
 import { usePageContext } from '../utils/pageContext';
 import katexCssUrl from 'katex/dist/katex.min.css?url';
 
@@ -103,7 +104,7 @@ const twitterSite = SITE.social.twitter
 
 const ogImageUrl = post.data.og_image
   || post.data.image?.path
-  || new URL(SITE.ogImage, Astro.url.origin).toString();
+  || new URL(withBase(SITE.ogImage), Astro.url.origin).toString();
 const jsonLdImage = post.data.image?.path || ogImageUrl;
 const jsonLd = buildBlogPostingJsonLd({
   title: post.data.title,
@@ -121,7 +122,7 @@ const jsonLd = buildBlogPostingJsonLd({
 });
 const jsonLdString = serializeJsonLd(jsonLd);
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-  { name: siteMeta.title, url: new URL('/', Astro.url.origin).toString() },
+  { name: siteMeta.title, url: new URL(withBase('/'), Astro.url.origin).toString() },
   { name: getPersona(primaryPersonaId, lang).name, url: new URL(getPersonaPath(primaryPersonaId, lang), Astro.url.origin).toString() },
   { name: post.data.title, url: canonicalUrl },
 ]);
@@ -269,7 +270,6 @@ const breadcrumbJsonLdString = serializeJsonLd(breadcrumbJsonLd);
 
           modal.showModal();
           body.scrollTop = 0;
-          document.documentElement.classList.add('modal-open');
         },
         { signal }
       );
@@ -325,7 +325,6 @@ const breadcrumbJsonLdString = serializeJsonLd(breadcrumbJsonLd);
       modal.addEventListener(
         'close',
         () => {
-          document.documentElement.classList.remove('modal-open');
           body.scrollTop = 0;
           body.innerHTML = '';
           currentTargetId = '';

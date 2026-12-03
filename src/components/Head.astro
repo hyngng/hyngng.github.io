@@ -2,6 +2,7 @@
 import { SITE, defaultLocale, getLocaleEntry } from '../settings/site.settings';
 import { getSiteMeta } from '../utils/pageContext';
 import { buildWebSiteJsonLd, serializeJsonLd } from '../utils/jsonLd';
+import { withBase } from '../utils/base';
 import GoatCounter from './seo/analytics/GoatCounter.astro';
 import GoogleAnalytics from './seo/analytics/GoogleAnalytics.astro';
 import GoogleTagManager from './seo/analytics/GoogleTagManager.astro';
@@ -18,10 +19,10 @@ const languageCode = getLocaleEntry(lang).code;
 const siteMeta = getSiteMeta(lang);
 const webSiteJsonLd = serializeJsonLd(
   buildWebSiteJsonLd({
-    url: new URL('/', Astro.url.origin).toString(),
+    url: new URL(withBase('/'), Astro.url.origin).toString(),
     name: siteMeta.title,
     description: siteMeta.description,
-    image: new URL(SITE.ogImage, Astro.url.origin).toString(),
+    image: new URL(withBase(SITE.ogImage), Astro.url.origin).toString(),
   }),
 );
 ---
@@ -31,19 +32,19 @@ const webSiteJsonLd = serializeJsonLd(
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script is:inline>document.documentElement.dataset.js='true'</script>
     <meta name="language" content={languageCode} />
-    <link rel="preload" href="/fonts/Pretendard/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
-    <link rel="preload" href="/fonts/Pretendard/Pretendard-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={withBase('/fonts/Pretendard/Pretendard-Regular.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={withBase('/fonts/Pretendard/Pretendard-Bold.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{title}</title>
     <script type="application/ld+json" is:inline set:html={webSiteJsonLd} />
     <ThemeInit />
     <WebmasterVerifications />
-    <link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicons/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicons/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicons/apple-touch-icon.png" />
-    <link rel="alternate" type="text/markdown" title="LLM-friendly version" href="/llms.txt" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/assets/img/favicons/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase('/assets/img/favicons/favicon-32x32.png')} />
+    <link rel="icon" type="image/png" sizes="16x16" href={withBase('/assets/img/favicons/favicon-16x16.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('/assets/img/favicons/apple-touch-icon.png')} />
+    <link rel="alternate" type="text/markdown" title="LLM-friendly version" href={withBase('/llms.txt')} />
     {import.meta.env.PROD && SITE.pwa.enabled && (
-      <link rel="manifest" href="/manifest.webmanifest" />
+      <link rel="manifest" href={withBase('/manifest.webmanifest')} />
     )}
     {import.meta.env.PROD && SITE.pwa.enabled && (
       <script>

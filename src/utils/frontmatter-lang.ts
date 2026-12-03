@@ -19,7 +19,7 @@ export function getFrontmatterLang(raw: string): string | undefined {
   return typeof data.lang === 'string' ? data.lang : undefined;
 }
 
-export function getFrontmatterPersona(raw: string): string {
+export function getFrontmatterPersona(raw: string): string | undefined {
   const data = parseFrontmatter(raw);
   const rawPersonas = data.personas;
   if (Array.isArray(rawPersonas) && rawPersonas.length > 0 && typeof rawPersonas[0] === 'string' && rawPersonas[0].trim()) {
@@ -28,5 +28,5 @@ export function getFrontmatterPersona(raw: string): string {
   if (typeof rawPersonas === 'string' && rawPersonas.trim()) {
     return rawPersonas.trim();
   }
-  return 'dev';
+  return undefined;
 }

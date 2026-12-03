@@ -1,4 +1,5 @@
 import { normalizePath } from '../post-list/dom';
+import { withBase } from '../../utils/base';
 
 export interface SearchContext {
   lang: string;
@@ -24,7 +25,7 @@ type PagefindModule = {
   init: (language?: string) => Promise<void>;
 };
 
-const PAGEFIND_URL = '/pagefind/pagefind.js';
+const PAGEFIND_URL = withBase('/pagefind/pagefind.js');
 const PAGEFIND_LOAD_TIMEOUT_MS = 2500;
 const PAGEFIND_SEARCH_TIMEOUT_MS = 2500;
 

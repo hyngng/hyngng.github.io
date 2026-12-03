@@ -46,6 +46,8 @@ export async function getChunkStaticPaths(
   }));
 }
 
+import { withBase } from './base';
+
 export interface ChunkRoute {
   params: Record<string, string>;
   props: ChunkProps;
@@ -75,13 +77,15 @@ export async function getChunkRoutes(options: GetChunkRoutesOptions = {}): Promi
   for (const lang of langCodes) {
     for (const personaId of personaIds) {
       const shortLang = lang ? localePath(lang).slice(1) : '';
-      const chunkBaseUrl = personaId
-        ? shortLang
-          ? `/${shortLang}/${personaId}/chunk`
-          : `/${personaId}/chunk`
-        : shortLang
-          ? `/${shortLang}/posts/chunk`
-          : '/posts/chunk';
+      const chunkBaseUrl = withBase(
+        personaId
+          ? shortLang
+            ? `/${shortLang}/${personaId}/chunk`
+            : `/${personaId}/chunk`
+          : shortLang
+            ? `/${shortLang}/posts/chunk`
+            : '/posts/chunk',
+      );
 
       const chunkPaths = await getChunkStaticPaths(
         lang || defaultLocale,
