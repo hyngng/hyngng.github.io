@@ -52,3 +52,10 @@ image:
 
 ![20260927_173934](/photo/20260927_173934.webp){: .rounded-10 }
 *가을 노을 | 24mm ISO500 F3.2 1/10500s*
+
+:::tip
+사진 원본은 [깃허브](https://github.com/hyngng/hyngng.github.io.resources/tree/master/photo/2026)에서 확인할 수 있습니다!
+:::
+
+
+
