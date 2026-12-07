@@ -581,7 +581,7 @@ html:not([data-js]) .img-wrapper img {
 @keyframes modal-fade-in {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(8px);
+    transform: scale(var(--modal-motion-from-scale)) translateY(var(--modal-motion-from-y));
   }
   to {
     opacity: 1;
@@ -596,17 +596,17 @@ html:not([data-js]) .img-wrapper img {
   }
   to {
     opacity: 0;
-    transform: scale(0.96) translateY(8px);
+    transform: scale(var(--modal-motion-from-scale)) translateY(var(--modal-motion-from-y));
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .footnote-modal[open] {
-    animation: modal-fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  .modal-motion[open] {
+    animation: modal-fade-in var(--modal-enter-duration) var(--modal-motion-easing);
   }
 
-  .footnote-modal.is-closing {
-    animation: modal-fade-out 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  .modal-motion.is-closing {
+    animation: modal-fade-out var(--modal-exit-duration) var(--modal-motion-easing) forwards;
   }
 }
 

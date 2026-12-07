@@ -31,7 +31,7 @@ const {
         data-modal-target={personaTargetModalId}
       >
         <Avatars avatars={personaAvatars} loading="eager" />
-        {personaCountText}
+        <span class="hero-personas-label">{personaCountText}</span>
       </button>
     )}
   </div>
@@ -94,6 +94,11 @@ const {
     text-decoration: none;
     transition: color 0.15s ease;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  .hero-personas-label {
+    align-self: baseline;
+    line-height: max(var(--line-height-hero-description), calc(var(--avatar-stack-size) + 4px));
   }
 
   .hero-personas-trigger:hover {

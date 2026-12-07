@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#0a0a0a" />
+  <rect x="43" y="43" width="1514" height="814" rx="43" ry="43" fill="#f7f6f2" />
+
+  <!-- Header -->
+  <g>
+    <text
+      x="96"
+      y="102"
+      font-family="'Reddit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace"
+      font-size="12"
+      font-weight="500"
+      letter-spacing="2.16"
+      fill="#6b6860"
+    >VIGNETTE · ASTRO BLOG THEME</text>
+
+    <text
+      x="96"
+      y="186"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="76"
+      font-weight="700"
+      letter-spacing="-2.4"
+      fill="#141414"
+    >Quiet by design.</text>
+    <text
+      x="96"
+      y="264"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="76"
+      font-weight="700"
+      letter-spacing="-2.4"
+      fill="#141414"
+    ><tspan fill="#ca4519" font-style="italic">Complete</tspan> by default.</text>
+
+    <text
+      x="1144"
+      y="164"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="17"
+      font-weight="400"
+      letter-spacing="-0.08"
+      fill="#6b6860"
+    >
+      <tspan x="1144" dy="0">An understated, typography-first theme for</tspan>
+      <tspan x="1144" dy="28">long-form reading, zero runtime CDN</tspan>
+      <tspan x="1144" dy="28">dependencies, and content-driven multilingual</tspan>
+      <tspan x="1144" dy="28">publishing.</tspan>
+    </text>
+  </g>
+
+  <!-- Feature Grid: Row 1 -->
+  <g>
+    <!-- 01 / DESIGN -->
+    <line x1="96" y1="460" x2="536" y2="460" stroke="#ddd9d1" stroke-width="1" />
+    <text
+      x="96"
+      y="494"
+      font-family="'Reddit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace"
+      font-size="10.5"
+      font-weight="500"
+      letter-spacing="0.6"
+      fill="#ca4519"
+    >01 / DESIGN</text>
+    <text
+      x="96"
+      y="525"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="19"
+      font-weight="600"
+      letter-spacing="-0.28"
+      fill="#141414"
+    >A frame for reading</text>
+    <text
+      x="96"
+      y="549"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="13"
+      font-weight="400"
+      fill="#6b6860"
+    >
+      <tspan x="96" dy="0">768px measure, desktop viewport frame, light and dark modes, and calm</tspan>
+      <tspan x="96" dy="20">Swup transitions.</tspan>
+    </text>
+
+    <!-- 02 / STRUCTURE -->
+    <line x1="580" y1="460" x2="1020" y2="460" stroke="#ddd9d1" stroke-width="1" />
+    <text
+      x="580"
+      y="494"
+      font-family="'Reddit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace"
+      font-size="10.5"
+      font-weight="500"
+      letter-spacing="0.6"
+      fill="#ca4519"
+    >02 / STRUCTURE</text>
+    <text
+      x="580"
+      y="525"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="19"
+      font-weight="600"
+      letter-spacing="-0.28"
+      fill="#141414"
+    >Personas, not categories</text>
+    <text
+      x="580"
+      y="549"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="13"
+      font-weight="400"
+      fill="#6b6860"
+    >Distinct editorial voices with their own archives, avatars, and RSS feeds.</text>
+
+    <!-- 03 / RICH TEXT -->
+    <line x1="1064" y1="460" x2="1504" y2="460" stroke="#ddd9d1" stroke-width="1" />
+    <text
+      x="1064"
+      y="494"
+      font-family="'Reddit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace"
+      font-size="10.5"
+      font-weight="500"
+      letter-spacing="0.6"
+      fill="#ca4519"
+    >03 / RICH TEXT</text>
+    <text
+      x="1064"
+      y="525"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="19"
+      font-weight="600"
+      letter-spacing="-0.28"
+      fill="#141414"
+    >Markdown, extended</text>
+    <text
+      x="1064"
+      y="549"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="13"
+      font-weight="400"
+      fill="#6b6860"
+    >
+      <tspan x="1064" dy="0">Shiki highlighting, KaTeX math, lazy Mermaid diagrams, GFM, and definition</tspan>
+      <tspan x="1064" dy="20">lists.</tspan>
+    </text>
+  </g>
+
+  <!-- Feature Grid: Row 2 -->
+  <g>
+    <!-- 04 / DISCOVERY -->
+    <line x1="96" y1="602" x2="536" y2="602" stroke="#ddd9d1" stroke-width="1" />
+    <text
+      x="96"
+      y="636"
+      font-family="'Reddit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace"
+      font-size="10.5"
+      font-weight="500"
+      letter-spacing="0.6"
+      fill="#ca4519"
+    >04 / DISCOVERY</text>
+    <text
+      x="96"
+      y="667"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="19"
+      font-weight="600"
+      letter-spacing="-0.28"
+      fill="#141414"
+    >Search and syndication</text>
+    <text
+      x="96"
+      y="691"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="13"
+      font-weight="400"
+      fill="#6b6860"
+    >Pagefind full-text search, per-persona RSS, Giscus comments, and <tspan font-family="'Reddit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12">llms.txt</tspan>.</text>
+
+    <!-- 05 / SYSTEM -->
+    <line x1="580" y1="602" x2="1020" y2="602" stroke="#ddd9d1" stroke-width="1" />
+    <text
+      x="580"
+      y="636"
+      font-family="'Reddit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace"
+      font-size="10.5"
+      font-weight="500"
+      letter-spacing="0.6"
+      fill="#ca4519"
+    >05 / SYSTEM</text>
+    <text
+      x="580"
+      y="667"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="19"
+      font-weight="600"
+      letter-spacing="-0.28"
+      fill="#141414"
+    >Owned, not rented</text>
+    <text
+      x="580"
+      y="691"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="13"
+      font-weight="400"
+      fill="#6b6860"
+    >
+      <tspan x="580" dy="0">Zero runtime CDN dependencies. Self-hosted fonts. Workbox PWA offline</tspan>
+      <tspan x="580" dy="20">caching.</tspan>
+    </text>
+
+    <!-- 06 / LOCALIZATION -->
+    <line x1="1064" y1="602" x2="1504" y2="602" stroke="#ddd9d1" stroke-width="1" />
+    <text
+      x="1064"
+      y="636"
+      font-family="'Reddit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace"
+      font-size="10.5"
+      font-weight="500"
+      letter-spacing="0.6"
+      fill="#ca4519"
+    >06 / LOCALIZATION</text>
+    <text
+      x="1064"
+      y="667"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="19"
+      font-weight="600"
+      letter-spacing="-0.28"
+      fill="#141414"
+    >Content-driven locales</text>
+    <text
+      x="1064"
+      y="691"
+      font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+      font-size="13"
+      font-weight="400"
+      fill="#6b6860"
+    >Set <tspan font-family="'Reddit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12">lang</tspan> in frontmatter. Routes, metadata, and UI strings follow. 7 UI locales.</text>
+  </g>
+
+  <!-- Footer -->
+  <g>
+    <circle cx="98.5" cy="818" r="2.5" fill="#ca4519" />
+    <text
+      x="113"
+      y="822"
+      font-family="'Reddit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace"
+      font-size="11"
+      font-weight="400"
+      letter-spacing="0.22"
+      fill="#8a847b"
+    >hyngng-for-deployment.github.io/astro-vignette-theme</text>
+    <text
+      x="1504"
+      y="822"
+      text-anchor="end"
+      font-family="'Reddit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace"
+      font-size="11"
+      font-weight="400"
+      letter-spacing="0.22"
+      fill="#8a847b"
+    >Astro 7 · Node 22.12+ · MIT</text>
+  </g>
+</svg>
