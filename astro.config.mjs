@@ -31,12 +31,12 @@ function conditionalMath() {
   /** @param {import('unist').Parent} tree @param {import('vfile').VFile} file */
   return (tree, file) => {
     if (file?.data?.astro?.frontmatter?.math) return;
-    visit(tree, 'inlineMath', /** @param {any} node */ (node) => {
+    visit(tree, 'inlineMath', /** @param {any} node */(node) => {
       node.type = 'text';
       node.value = '$' + node.value + '$';
       delete node.data;
     });
-    visit(tree, 'math', /** @param {any} node @param {number | undefined} index @param {any} parent */ (node, index, parent) => {
+    visit(tree, 'math', /** @param {any} node @param {number | undefined} index @param {any} parent */(node, index, parent) => {
       if (parent && index != null) {
         parent.children[index] = {
           type: 'paragraph',
@@ -59,7 +59,7 @@ export default defineConfig({
 
   server: {
     host: true,
-    port: 4321
+    port: 4000
   },
 
   integrations: [
