@@ -95,6 +95,23 @@ const twitterSite = SITE.social.twitter
           dialog.close();
         });
       });
+
+      // SwupScrollPlugin defaults to smooth-scrolling between pages, which
+      // causes the incoming page to visibly start from the old scroll offset
+      // (or a scroll-anchored position near the footer) before gliding to 0.
+      // Override swup.scrollTo to jump instantly on page transitions while
+      // keeping SwupScrollPlugin's history/hash target calculation intact.
+      const applyInstantSwupScroll = () => {
+        if (!window.swup) return;
+        window.swup.scrollTo = (offsetY: number) => {
+          window.scrollTo({ top: offsetY, left: 0, behavior: 'instant' });
+        };
+      };
+      if (window.swup) {
+        applyInstantSwupScroll();
+      } else {
+        document.addEventListener('swup:enable', applyInstantSwupScroll, { once: true });
+      }
     </script>
   </body>
 </html>
@@ -124,6 +141,9 @@ const twitterSite = SITE.social.twitter
     min-height: calc(100svh - var(--frame-thickness) * 2);
     display: flex;
     flex-direction: column;
+    /* Prevent browser scroll anchoring from jumping to the footer when
+       swup replaces <main> with taller content. */
+    overflow-anchor: none;
   }
 
   main {

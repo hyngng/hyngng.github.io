@@ -1,9 +1,10 @@
 // @swup/astro stores its instance on `window` when `globalInstance: true`
-// (see astro.config.mjs). Only the navigate method is used client-side.
+// (see astro.config.mjs).
 declare global {
   interface Window {
     swup?: {
       navigate: (url: string) => void;
+      scrollTo?: (offsetY: number, animate?: boolean) => void;
     };
   }
 }
