@@ -219,7 +219,13 @@ const breadcrumbJsonLdString = serializeJsonLd(breadcrumbJsonLd);
   <script>
     import { MOBILE_QUERY } from '../features/post-list';
 
+    let footnoteAbortController: AbortController | undefined;
+
     function initFootnoteModal() {
+      footnoteAbortController?.abort();
+      footnoteAbortController = new AbortController();
+      const { signal } = footnoteAbortController;
+
       const mq = window.matchMedia(MOBILE_QUERY);
       const modal = document.getElementById('footnote-modal') as HTMLDialogElement | null;
       const body = document.getElementById('footnote-modal-body');
@@ -227,9 +233,24 @@ const breadcrumbJsonLdString = serializeJsonLd(breadcrumbJsonLd);
 
       if (!modal || !body || !closeBtn) return;
 
-      const controller = new AbortController();
-      const { signal } = controller;
       let currentTargetId = '';
+
+      const getFrameTopOffset = () => {
+        const frame = document.querySelector<HTMLElement>('.fixed-actions');
+        if (frame) return frame.getBoundingClientRect().height;
+        return parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue('--header-height')
+        ) || 0;
+      };
+
+      const scrollToTarget = (target: Element) => {
+        const top = target.getBoundingClientRect().top + window.scrollY - getFrameTopOffset();
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: reduceMotion ? 'auto' : 'smooth',
+        });
+      };
 
       const closeModal = () => {
         if (!modal.open || modal.classList.contains('is-closing')) return;
@@ -251,27 +272,45 @@ const breadcrumbJsonLdString = serializeJsonLd(breadcrumbJsonLd);
       document.addEventListener(
         'click',
         (e) => {
-          const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-footnote-ref]');
-          if (!link || !mq.matches) return;
+          const target = e.target as Element | null;
+          const link = target?.closest<HTMLAnchorElement>('a[data-footnote-ref]');
+          if (link && mq.matches) {
+            // Capture phase + stopPropagation keeps Swup's document click handler
+            // from treating this hash link as an in-page anchor and scrolling away.
+            e.preventDefault();
+            e.stopPropagation();
+            const wrapper = link.closest('.footnote-ref-wrapper');
+            const tooltip = wrapper?.querySelector('.footnote-tooltip');
+            if (!tooltip) return;
 
-          e.preventDefault();
-          const wrapper = link.closest('.footnote-ref-wrapper');
-          const tooltip = wrapper?.querySelector('.footnote-tooltip');
-          if (!tooltip) return;
+            currentTargetId = link.getAttribute('href') || '';
+            body.innerHTML = tooltip.innerHTML;
+            body.scrollTop = 0;
 
-          currentTargetId = link.getAttribute('href') || '';
-          body.innerHTML = tooltip.innerHTML;
-          body.scrollTop = 0;
+            const backref = body.querySelector<HTMLAnchorElement>('a[data-footnote-backref]');
+            if (backref && currentTargetId) {
+              backref.setAttribute('href', currentTargetId);
+            }
 
-          const backref = body.querySelector<HTMLAnchorElement>('a[data-footnote-backref]');
-          if (backref && currentTargetId) {
-            backref.setAttribute('href', currentTargetId);
+            modal.showModal();
+            body.scrollTop = 0;
+            return;
           }
 
-          modal.showModal();
-          body.scrollTop = 0;
+          if (!mq.matches) return;
+          const bottomBackref = target?.closest<HTMLAnchorElement>('a[data-footnote-backref]');
+          if (!bottomBackref || bottomBackref.closest('.footnote-modal')) return;
+
+          const href = bottomBackref.getAttribute('href');
+          const targetEl = href?.startsWith('#') ? document.querySelector(href) : null;
+          if (!href || !targetEl) return;
+
+          e.preventDefault();
+          e.stopPropagation();
+          scrollToTarget(targetEl);
+          history.pushState(null, '', href);
         },
-        { signal }
+        { signal, capture: true }
       );
 
       body.addEventListener(
@@ -281,11 +320,12 @@ const breadcrumbJsonLdString = serializeJsonLd(breadcrumbJsonLd);
           if (!backref) return;
 
           e.preventDefault();
+          e.stopPropagation();
           closeModal();
           if (currentTargetId) {
             const targetEl = document.querySelector(currentTargetId);
             if (targetEl) {
-              targetEl.scrollIntoView({ behavior: 'smooth' });
+              scrollToTarget(targetEl);
             }
             history.pushState(null, '', currentTargetId);
           }
