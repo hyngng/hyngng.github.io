@@ -1,13 +1,13 @@
 ---
-import { SITE, defaultLocale, getLocaleEntry } from '../settings/site.settings';
-import { getSiteMeta } from '../utils/pageContext';
-import { buildWebSiteJsonLd, serializeJsonLd } from '../utils/jsonLd';
-import { withBase } from '../utils/base';
-import GoatCounter from './seo/analytics/GoatCounter.astro';
-import GoogleAnalytics from './seo/analytics/GoogleAnalytics.astro';
-import GoogleTagManager from './seo/analytics/GoogleTagManager.astro';
-import WebmasterVerifications from './seo/webmasters_verifications/WebmasterVerifications.astro';
-import ThemeInit from './ThemeInit.astro';
+import { SITE, defaultLocale, getLocaleEntry } from "../settings/site.settings";
+import { getSiteMeta } from "../utils/pageContext";
+import { buildWebSiteJsonLd, serializeJsonLd } from "../utils/jsonLd";
+import { withBase } from "../utils/base";
+import GoatCounter from "./seo/analytics/GoatCounter.astro";
+import GoogleAnalytics from "./seo/analytics/GoogleAnalytics.astro";
+import GoogleTagManager from "./seo/analytics/GoogleTagManager.astro";
+import WebmasterVerifications from "./seo/webmasters_verifications/WebmasterVerifications.astro";
+import ThemeInit from "./ThemeInit.astro";
 
 interface Props {
   title?: string;
@@ -19,7 +19,7 @@ const languageCode = getLocaleEntry(lang).code;
 const siteMeta = getSiteMeta(lang);
 const webSiteJsonLd = serializeJsonLd(
   buildWebSiteJsonLd({
-    url: new URL(withBase('/'), Astro.url.origin).toString(),
+    url: new URL(withBase("/"), Astro.url.origin).toString(),
     name: siteMeta.title,
     description: siteMeta.description,
     image: new URL(withBase(SITE.ogImage), Astro.url.origin).toString(),

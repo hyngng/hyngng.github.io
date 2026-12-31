@@ -47,7 +47,7 @@ class PagefindEngine implements SearchEngine {
   private loadPromise: Promise<boolean> | null = null;
   private initializedLang: string | null = null;
 
-  constructor(private readonly fallback: DomFallbackEngine) {}
+  constructor(private readonly fallback: DomFallbackEngine) { }
 
   get mode(): SearchEngine['mode'] {
     return this.degraded ? 'dom' : 'pagefind';
@@ -115,7 +115,7 @@ class PagefindEngine implements SearchEngine {
 // DOM fallback: 제목/설명만 필터. 페르소나 페이지의 data-all-posts는 이미 해당 페르소나 범위다.
 class DomFallbackEngine implements SearchEngine {
   readonly mode = 'dom' as const;
-  constructor(private readonly allPosts: PostMeta[]) {}
+  constructor(private readonly allPosts: PostMeta[]) { }
 
   search(query: string): Promise<string[]> {
     const q = query.toLowerCase();

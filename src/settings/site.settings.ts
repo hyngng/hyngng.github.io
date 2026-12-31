@@ -20,6 +20,8 @@ import { listPostFiles } from '../utils/postFiles';
 
 export type LocaleCode = string;
 
+export type CommentProvider = 'giscus' | 'utterances' | 'disqus';
+
 export const defaultLocale: LocaleCode = 'ko-KR';
 
 // Supported languages = default locale ∪ every valid `lang` found in posts.
@@ -114,17 +116,35 @@ export const SITE = {
     adsense: { client: 'ca-pub-2168910631722247', adSlot: '9042589720' },
   },
 
-  // ── Giscus ───────────────────────────────────────────────
+  // ── Comments ─────────────────────────────────────────────
 
-  giscus: {
-    repo: 'hyngng/hyngng.github.io',
-    repoId: 'R_kgDOH0Atrg',
-    category: 'General',
-    categoryId: 'DIC_kwDOH0Atrs4CeVis',
-    mapping: 'pathname',
-    strict: '0',
-    inputPosition: 'top',
-    reactionsEnabled: '1',
+  comment: {
+    // Set enabled to true to show comments on posts.
+    enabled: true,
+    // Active comment provider: 'giscus' | 'utterances' | 'disqus'.
+    provider: 'giscus' as CommentProvider,
+    giscus: {
+      // Fill these in to use Giscus. See https://giscus.app.
+      repo: 'hyngng/hyngng.github.io' as string,
+      repoId: 'R_kgDOH0Atrg' as string,
+      category: 'General' as string,
+      categoryId: 'DIC_kwDOH0Atrs4CeVis' as string,
+      mapping: 'pathname',
+      strict: '0',
+      inputPosition: 'top',
+      reactionsEnabled: '1',
+    },
+    utterances: {
+      // Fill in repo ('owner/repo') to use Utterances. See https://utteranc.es.
+      repo: '' as string,
+      issueTerm: 'pathname',
+      label: '',
+      theme: 'github-light',
+    },
+    disqus: {
+      // Fill in shortname to use Disqus. See https://disqus.com.
+      shortname: '' as string,
+    },
   },
 
   // ── Resource Hints (preconnect) ──────────────────────────────

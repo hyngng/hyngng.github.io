@@ -1,0 +1,43 @@
+---
+import { SITE } from '../../settings/site.settings';
+
+const config = SITE.comment.utterances;
+if (!config.repo) return;
+---
+
+<div id="utterances-container" class="utterances-wrapper"></div>
+
+<script is:inline define:vars={{ config }}>
+  (function () {
+    const container = document.getElementById('utterances-container');
+    if (!container || container.querySelector('script')) return;
+
+    const getTheme = () =>
+      document.documentElement.classList.contains('dark') ? 'github-dark' : config.theme;
+
+    const script = document.createElement('script');
+    script.src = 'https://utteranc.es/client.js';
+    script.setAttribute('repo', config.repo);
+    script.setAttribute('issue-term', config.issueTerm);
+    if (config.label) script.setAttribute('label', config.label);
+    script.setAttribute('theme', getTheme());
+    script.setAttribute('crossorigin', 'anonymous');
+    script.async = true;
+    container.appendChild(script);
+
+    window.addEventListener('themeChange', () => {
+      const iframe = document.querySelector('iframe.utterances-frame');
+      if (!iframe) return;
+      iframe.contentWindow.postMessage(
+        { type: 'set-theme', theme: getTheme() },
+        'https://utteranc.es'
+      );
+    });
+  })();
+</script>
+
+<style>
+  .utterances-wrapper {
+    margin-top: var(--space-post-comments-margin-top);
+  }
+</style>

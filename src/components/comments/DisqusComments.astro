@@ -1,0 +1,37 @@
+---
+import { SITE } from '../../settings/site.settings';
+
+const { shortname } = SITE.comment.disqus;
+if (!shortname) return;
+---
+
+<div id="disqus_thread" class="disqus-wrapper"></div>
+
+<script is:inline define:vars={{ shortname }}>
+  (function () {
+    const container = document.getElementById('disqus_thread');
+    if (!container) return;
+
+    window.disqus_config = function () {
+      this.page.url = window.location.href;
+      this.page.identifier = window.location.pathname;
+    };
+
+    if (window.DISQUS) {
+      window.DISQUS.reset({ reload: true, config: window.disqus_config });
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = `https://${shortname}.disqus.com/embed.js`;
+    script.setAttribute('data-timestamp', String(Date.now()));
+    script.async = true;
+    (document.head || document.body).appendChild(script);
+  })();
+</script>
+
+<style>
+  .disqus-wrapper {
+    margin-top: var(--space-post-comments-margin-top);
+  }
+</style>

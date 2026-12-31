@@ -204,7 +204,7 @@ const breadcrumbJsonLdString = serializeJsonLd(breadcrumbJsonLd);
       )}
     </div>
     
-    <Comments />
+    {SITE.comment.enabled && <Comments />}
   </article>
 
   <dialog class="footnote-modal modal-motion" id="footnote-modal" aria-labelledby="footnote-modal-body">

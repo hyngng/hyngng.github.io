@@ -59,6 +59,8 @@ export default defineConfig({
 
   server: {
     host: true,
+    // Keep the dev server on a different origin from Astro preview so a
+    // previously registered production service worker cannot serve stale HTML.
     port: 4000
   },
 
@@ -95,6 +97,7 @@ export default defineConfig({
       astroPwa({
         registerType: 'autoUpdate',
         injectRegister: null,
+        devOptions: { enabled: false },
         includeAssets: [
           'assets/img/favicons/favicon.svg',
           'assets/img/favicons/favicon-32x32.png',
@@ -145,9 +148,8 @@ export default defineConfig({
           navigateFallback: null,
           runtimeCaching: [
             {
-              // Chirpy-mirror: HTML is Cache-First so revisits load instantly
-              // and work offline. Freshness comes from the build-stamped
-              // cache name, not from network revalidation.
+              // Keep the production PWA's existing Cache-First page strategy.
+              // Development runs on a separate origin and does not register a worker.
               urlPattern: ({ request }) => request.mode === 'navigate',
               handler: 'CacheFirst',
               options: {
