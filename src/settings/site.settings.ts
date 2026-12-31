@@ -120,7 +120,7 @@ export const SITE = {
 
   comment: {
     // Set enabled to true to show comments on posts.
-    enabled: true,
+    enabled: false,
     // Active comment provider: 'giscus' | 'utterances' | 'disqus'.
     provider: 'giscus' as CommentProvider,
     giscus: {
