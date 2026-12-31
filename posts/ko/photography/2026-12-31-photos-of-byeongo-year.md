@@ -8,8 +8,8 @@ start_with_ads: false
 
 toc: false
 
-date: 2026-01-01 11:39:00 +0900
-last_modified_at: 2026-01-01 14:08:00 +0900
+date: 2026-12-31 23:45:00 +0900
+last_modified_at: 2026-12-31 23:45:00 +0900
 
 lang: ko-KR
 ---
@@ -56,6 +56,3 @@ image:
 :::tip
 사진 원본은 [깃허브](https://github.com/hyngng/hyngng.github.io.resources/tree/master/photo/2026)에서 확인할 수 있습니다!
 :::
-
-
-
