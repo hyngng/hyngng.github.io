@@ -4,7 +4,7 @@ image:
     lqip: data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoOAAgAAUAmJZQCsAEQ13gnwocoAP79JwcFn0Np5QOv+1tm2tvuRglYjg4z7/zOT73CMHCPeRANx1/sz+QTDxf//pHtroB9vu/bMgLwj8lzNgHCYAA=
     alt: 올해의 사진
 
-title: "[2026] 사진결산"
+title: "[2026] 사진을 정리하자"
 personas: ["photography"]
 
 categories: [사진, 연말 정산]
@@ -14,7 +14,7 @@ start_with_ads: false
 toc: false
 
 date: 2026-12-31 23:45:00 +0900
-last_modified_at: 2027-01-01 21:47:00 +0900
+last_modified_at: 2027-01-01 22:06:00 +0900
 
 lang: ko-KR
 ---
@@ -58,7 +58,7 @@ image:
 ![20260927_173934](/photo/20260927_173934.webp){: .rounded-10 }
 *가을 노을 | 24mm ISO500 F3.2 1/10500s*
 
-## **12월 오사카**
+## **12월의 오사카**
 
 ![20261222_122140](/photo/20261222_122140.webp){: .rounded-10 }
 *도톤보리 | 23mm ISO10 F1.4 1/950s*
@@ -75,3 +75,9 @@ image:
 :::tip
 사진 원본은 [깃허브](https://github.com/hyngng/hyngng.github.io.resources/tree/master/photo/2026)에서 확인할 수 있습니다!
 :::
+
+다행히도 작년보다 길게 느껴지는 1년입니다. 다사다난했던 덕분인 것 같습니다. 2025년 중반부부터 예상 밖의 경험이 하나 둘 발생하더니 올해는 유난히 긴장할만한 사건이 많았습니다. 다 드러낼 순 없지만, 그 덕에 저는 이번 사진을 보면 금년의 희노애락애오욕이 떠오릅니다.
+
+그와는 별개로, 올해는 이렇다 할 기술적 수확이나 발전은 없었다고 생각합니다. 22년은 입문, 23년은 도전과 색 빼기, 24년은 채도 낮추기와 구도, 25년은 화면비 등 년도별로 특색이 있었는데 이번에는 마스킹 정도를 빼면 재미없게 횡보하던 한 해입니다. 그나마의 마스킹 역시 정말 잘 활용했다 싶은 생각이 드는 것은 없습니다.
+
+그럼에도 불구하고 꾸준히 뭔가 남는 것은 반은 관성, 나머지 반은 재미와 소망 때문인 것 같습니다. 내년은 더 재밌고 기회가 많은 한 해가 됐으면 좋겠습니다.
