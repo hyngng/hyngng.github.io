@@ -1,4 +1,9 @@
 ---
+image:
+    path: /2026-12-31-photos-of-byeongo-year/preview-image.webp
+    lqip: data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoOAAgAAUAmJZQCsAEQ13gnwocoAP79JwcFn0Np5QOv+1tm2tvuRglYjg4z7/zOT73CMHCPeRANx1/sz+QTDxf//pHtroB9vu/bMgLwj8lzNgHCYAA=
+    alt: 올해의 사진
+
 title: "[2026] 사진결산"
 personas: ["photography"]
 
