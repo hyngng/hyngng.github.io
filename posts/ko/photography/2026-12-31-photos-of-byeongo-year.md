@@ -61,16 +61,16 @@ image:
 ## **12월 오사카**
 
 ![20261222_122140](/photo/20261222_122140.webp){: .rounded-10 }
-*도톤보리*
+*도톤보리 | 23mm ISO10 F1.4 1/950s*
 
 ![20261223_124331](/photo/20261223_124331.webp){: .rounded-10 }
-*오사카 역*
+*오사카 역 | 23mm ISO16 F1.4 1/60s*
 
 ![20261225_122722](/photo/20261225_122722.webp){: .rounded-10 }
-*귀국편 1*
+*귀국편 1 | 23mm ISO10 F1.4 1/1200s*
 
 ![20261225_124644](/photo/20261225_124644.webp){: .rounded-10 }
-*귀국편 2*
+*귀국편 2 | 23mm ISO10 F1.4 1/2400s*
 
 :::tip
 사진 원본은 [깃허브](https://github.com/hyngng/hyngng.github.io.resources/tree/master/photo/2026)에서 확인할 수 있습니다!
